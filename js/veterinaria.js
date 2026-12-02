@@ -85,3 +85,48 @@ function iniciarSesion(e){
         accesos.push(nuevoAcceso);
         sessionStorage.setItem('accesos', JSON.stringify(accesos));
     }
+    
+   // cargar datos de las API a mi web
+async function cargarRazas(){
+
+    const especie = document.getElementById('especie').value;
+
+    if(especie == "perro"){
+
+        const res = await fetch('https://dog.ceo/api/breeds/list/all');
+        const data = await res.json();
+
+        mostrarRazas(Object.keys(data.message));
+
+    }else if(especie == "gato"){
+
+        const res = await fetch('https://catfact.ninja/breeds?limit=100');
+        const data = await res.json();
+
+        mostrarRazas(data.data.map(gato => gato.breed));
+
+    }
+
+}
+
+function mostrarRazas(razas){
+
+    const contenedor = document.getElementById('razaMascota');
+
+    let datos = '<option value="">Seleccionar raza</option>';
+
+    razas.forEach(raza => {
+
+        datos += `
+            <option value="${raza}">
+                ${raza}
+            </option>
+        `;
+
+    });
+
+    contenedor.innerHTML = datos;
+
+}
+
+cargarRazas();

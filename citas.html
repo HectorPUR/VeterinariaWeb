@@ -80,16 +80,20 @@
       <option>3</option>
     </select>
   </div>
-  <div class="col-md-4 gap-3">
-    <label for="validationDefault0Especie" class="form-label">Especie</label>
-    <select class="form-select" style="background-color: #021F23; color: aliceblue;" id="validationDefault04" required>
-      <option selected disabled value="">Choose...</option>
-      <option>Perro</option>
-      <option>Gato</option>
-      <option>Hamster</option>
-      <option>Conejo</option>
+ <div class="col-md-4 gap-3">
+    <label for="especie" class="form-label">Especie</label>
+    <select class="form-select" id="especie" onchange="cargarRazas()" required>
+        <option value="perro">Perro</option>
+        <option value="gato">Gato</option>
     </select>
-  </div>
+</div>
+
+<div class="col-md-4 gap-3">
+    <label for="razaMascota" class="form-label">Raza</label>
+    <select class="form-select" id="razaMascota">
+        <option value="">Seleccionar raza</option>
+    </select>
+</div>
   <div class="col-md-4 gap-2">
   <p>Alergias</p>
   <div class="form-check">
