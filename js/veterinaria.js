@@ -62,6 +62,11 @@ function iniciarSesion(e){
             window.location.href=sesion.url;
             return;
         }
+
+        const infoUsuario = document.getElementById('infoUsuario');
+        if(infoUsuario){
+            infoUsuario.textContent= "Usuario: " + sesion.user;
+        }
     }
 
     function saltarLoginSiAutenticado(){
