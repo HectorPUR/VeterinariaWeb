@@ -131,7 +131,7 @@ function mostrarRazas(razas){
 
 }
 
-// ================= CITAS (localStorage) =================
+//(localStorage)
 const CLAVE_CITAS = 'citasVeterinaria';
 
 const CITAS_INICIALES = [
@@ -148,7 +148,7 @@ function obtenerCitas(){
     try{
         const guardado = localStorage.getItem(CLAVE_CITAS);
         if(guardado === null){
-            // primera vez: cargar las citas de ejemplo
+            //primera vez: cargar las citas de ejemplo
             localStorage.setItem(CLAVE_CITAS, JSON.stringify(CITAS_INICIALES));
             return CITAS_INICIALES.slice();
         }
