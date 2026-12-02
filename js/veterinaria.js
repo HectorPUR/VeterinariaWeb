@@ -274,4 +274,137 @@ function eliminarCita(id){
     mostrarCitas();
 }
 
+
+// ================================
+// INICIO: RESUMEN DINAMICO
+// ================================
+function mostrarInicio(){
+    const tabla = document.getElementById('tablaInicio');
+    if(!tabla) return;
+
+    const citas = obtenerCitas();
+    const hoy = new Date();
+    const fechaHoy = hoy.getFullYear() + '-' +
+        String(hoy.getMonth()+1).padStart(2,'0') + '-' +
+        String(hoy.getDate()).padStart(2,'0');
+
+    const citasHoy = citas.filter(c => c.fecha === fechaHoy);
+    const proximas = citas.filter(c => c.fecha >= fechaHoy &&
+        c.estado !== 'Atendida');
+    const mascotas = [...new Set(citas.map(c =>
+        String(c.mascota || '').trim().toLowerCase()).filter(Boolean))];
+    const alertas = citas.filter(c =>
+        String(c.alergias || '').toLowerCase() === 'si');
+
+    const poner = (id, valor) => {
+        const elemento = document.getElementById(id);
+        if(elemento) elemento.textContent = valor;
+    };
+
+    poner('totalCitasHoy', citasHoy.length);
+    poner('totalProximas', proximas.length);
+    poner('totalMascotas', mascotas.length);
+    poner('totalAlertas', alertas.length);
+
+    const ordenadas = citas.slice().sort((a,b) =>
+        String(a.fecha || '').localeCompare(String(b.fecha || '')) ||
+        minutosDeHora(a.hora || '') - minutosDeHora(b.hora || ''));
+
+    if(!ordenadas.length){
+        tabla.innerHTML = '<tr><td colspan="7" class="text-center">No hay citas registradas.</td></tr>';
+        return;
+    }
+
+    tabla.innerHTML = ordenadas.map(c => `
+        <tr>
+            <td>${formatoFecha(escaparHtml(c.fecha || ''))}</td>
+            <td>${escaparHtml(c.hora || 'Sin hora')}</td>
+            <td>${escaparHtml(c.mascota || 'Sin nombre')}</td>
+            <td>${escaparHtml(c.dueno || 'No registrado')}</td>
+            <td>${escaparHtml(c.servicio || 'No especificado')}</td>
+            <td>${escaparHtml(c.veterinario || 'Sin asignar')}</td>
+            <td>${escaparHtml(c.estado || 'En espera')}</td>
+        </tr>
+    `).join('');
+}
+
+// ================================
+// EXPEDIENTE: CONSULTA DE HISTORIAL
+// ================================
+let filtroExpediente = 'todos';
+
+function filtrarExpediente(tipo){
+    filtroExpediente = tipo;
+    mostrarExpediente();
+}
+
+function mostrarExpediente(){
+    const tabla = document.getElementById('tablaExpediente');
+    const selector = document.getElementById('selectMascota');
+    if(!tabla || !selector) return;
+
+    const citas = obtenerCitas();
+    const mascotas = [...new Set(citas.map(c =>
+        String(c.mascota || '').trim()).filter(Boolean))];
+
+    const seleccionAnterior = selector.value;
+    selector.innerHTML = '<option value="">Todas las mascotas</option>' +
+        mascotas.map(nombre => `<option value="${escaparHtml(nombre)}">${escaparHtml(nombre)}</option>`).join('');
+    selector.value = mascotas.includes(seleccionAnterior) ? seleccionAnterior : '';
+
+    const busqueda = (document.getElementById('buscarExpediente')?.value || '').trim().toLowerCase();
+    const seleccion = selector.value;
+
+    let registros = citas.filter(c => {
+        const texto = [c.mascota, c.dueno, c.servicio, c.motivo, c.veterinario]
+            .join(' ').toLowerCase();
+        const coincideBusqueda = !busqueda || texto.includes(busqueda);
+        const coincideMascota = !seleccion || c.mascota === seleccion;
+        let coincideFiltro = true;
+
+        if(filtroExpediente === 'vacunas'){
+            coincideFiltro = String(c.servicio || '').toLowerCase().includes('vacun');
+        }else if(filtroExpediente === 'desparasitacion'){
+            coincideFiltro = String(c.servicio || '').toLowerCase().includes('desparasit');
+        }else if(filtroExpediente === 'alertas'){
+            coincideFiltro = String(c.alergias || '').toLowerCase() === 'si';
+        }
+        return coincideBusqueda && coincideMascota && coincideFiltro;
+    });
+
+    const ultima = citas.filter(c => !seleccion || c.mascota === seleccion)
+        .slice().sort((a,b) => String(b.fecha || '').localeCompare(String(a.fecha || '')))[0];
+
+    const poner = (id, valor) => {
+        const elemento = document.getElementById(id);
+        if(elemento) elemento.textContent = valor;
+    };
+
+    poner('expNombreMascota', ultima?.mascota || 'Sin mascota seleccionada');
+    poner('expEspecie', ultima?.especie || 'No registrado');
+    poner('expRaza', ultima?.raza || 'No registrada');
+    poner('expPeso', ultima?.peso ? ultima.peso + ' kg' : 'No registrado');
+    poner('expEdad', ultima?.edad ? ultima.edad + ' años' : 'No registrada');
+    poner('expDueno', ultima?.dueno || 'No registrado');
+    poner('expTelefono', ultima?.telefono || 'No registrado');
+    poner('expAlergias', ultima?.alergias === 'Si' ? 'Sí, requiere atención' : 'No registradas');
+
+    if(!registros.length){
+        tabla.innerHTML = '<tr><td colspan="6" class="text-center">No se encontraron registros para esta búsqueda.</td></tr>';
+        return;
+    }
+
+    tabla.innerHTML = registros.slice().sort((a,b) =>
+        String(b.fecha || '').localeCompare(String(a.fecha || ''))).map(c => `
+        <tr>
+            <td>${formatoFecha(escaparHtml(c.fecha || ''))}</td>
+            <td>${escaparHtml(c.servicio || 'No especificado')}</td>
+            <td>${escaparHtml(c.motivo || 'Sin motivo registrado')}</td>
+            <td>${escaparHtml(c.veterinario || 'Sin asignar')}</td>
+            <td>${escaparHtml(c.estado || 'En espera')}</td>
+            <td>${c.alergias === 'Si' ? '<span class="badge bg-danger">Sí</span>' : 'No'}</td>
+        </tr>
+    `).join('');
+}
+
 cargarRazas();
