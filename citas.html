@@ -41,121 +41,127 @@
         <div class="container p-5 mt-5" style="background-color: #004750; color: aliceblue; border-radius: 25px;" >
             <h2 class="text-center mb-4">Registrar Cita</h2>
                     <!--Formulario Boostrap-->
-                    <form class="row g-3">
+                    <form class="row g-3" id="formCita" novalidate>
   <div class="col-md-6">
     <p style="color: aqua; font-weight: bold; font-size: 20px;" class="mb-3">Datos del dueño</p>
     <div class="mb-3">
-    <label for="validationDefaultNombre" class="form-label">Nombre</label>
-    <input type="text" class="form-control" style="background-color: #021F23; color: aliceblue;" id="validationDefault01" value="Ingresa el nombre del dueño" required>
-  </div>
-  <div class="mb-3">
-    <label for="validationDefaultUsername" class="form-label">Numero de Telefono</label>
-    <div class="input-group">
-      <span class="input-group-text" id="inputGroupPrepend2">+52</span>
-      <input type="tel" class="form-control" style="background-color: #021F23; color: aliceblue;" id="validationDefaultUsername" aria-describedby="inputGroupPrepend2" required>
+      <label for="duenoNombre" class="form-label">Nombre</label>
+      <input type="text" class="form-control" style="background-color: #021F23; color: aliceblue;" id="duenoNombre" placeholder="Ingresa el nombre del dueño" required>
+    </div>
+    <div class="mb-3">
+      <label for="duenoTelefono" class="form-label">Numero de Telefono</label>
+      <div class="input-group">
+        <span class="input-group-text" id="inputGroupPrepend2">+52</span>
+        <input type="tel" class="form-control" style="background-color: #021F23; color: aliceblue;" id="duenoTelefono" aria-describedby="inputGroupPrepend2" maxlength="10" placeholder="10 dígitos" required>
+      </div>
+    </div>
+    <div class="mb-3">
+      <label for="duenoDireccion" class="form-label">Direccion</label>
+      <input type="text" class="form-control" style="background-color: #021F23; color: aliceblue;" id="duenoDireccion" placeholder="Ingresa la direccion del dueño" required>
     </div>
   </div>
-    <div class="mb-3">
-    <label for="validationDefaultDireccion" class="form-label">Direccion</label>
-    <input type="text" class="form-control" style="background-color: #021F23; color: aliceblue;" id="validationDefault01" value="Ingresa la direccion del dueño" required>
-  </div>
-  </div>
-  <div class="col-md-6">
-    <p style="color: aqua; font-weight: bold; font-size: 20px;"class="mb-3">Datos de la mascota</p>
-    <div class="mb-3">
-    <label for="validationDefaultNombre" class="form-label">Nombre</label>
-    <input type="text" class="form-control" style="background-color: #021F23; color: aliceblue;" id="validationDefault02" value="Ingresa el nombre de la mascota" required>
-  </div>
-  <div class="mb-3">
-    <label for="validationDefault0Peso" class="form-label">Peso Kg</label>
-    <input type="text" class="form-control" style="background-color: #021F23; color: aliceblue;" id="validationDefault01" value="Ingresa el peso de la mascota" required>
-  </div>
-  <div class="row mb-3">
-  <div class="col-md-4 d-inline-block">
-    <label for="validationDefaultEdad" class="form-label">Edad</label>
-    <select class="form-select" style="background-color: #021F23; color: aliceblue;" id="validationDefault04" required>
-      <option selected disabled value="">Choose...</option>
-      <option>1</option>
-      <option>2</option>
-      <option>3</option>
-    </select>
-  </div>
- <div class="col-md-4 gap-3">
-    <label for="especie" class="form-label">Especie</label>
-    <select class="form-select" id="especie" onchange="cargarRazas()" required>
-        <option value="perro">Perro</option>
-        <option value="gato">Gato</option>
-    </select>
-</div>
 
-<div class="col-md-4 gap-3">
-    <label for="razaMascota" class="form-label">Raza</label>
-    <select class="form-select" id="razaMascota">
-        <option value="">Seleccionar raza</option>
-    </select>
-</div>
-  <div class="col-md-4 gap-2">
-  <p>Alergias</p>
-  <div class="form-check">
-  <input class="form-check-input" type="radio" name="radioDefault" id="radioDefault1">
-  <label class="form-check-label" for="radioDefault1">
-    Si
-  </label>
-</div>
-<div class="col-md-4 gap-2">
-<div class="form-check">
-  <input class="form-check-input" type="radio" name="radioDefault" id="radioDefault2" checked>
-  <label class="form-check-label" for="radioDefault2">
-    No
-  </label>
-</div>
+  <div class="col-md-6">
+    <p style="color: aqua; font-weight: bold; font-size: 20px;" class="mb-3">Datos de la mascota</p>
+    <div class="mb-3">
+      <label for="mascotaNombre" class="form-label">Nombre</label>
+      <input type="text" class="form-control" style="background-color: #021F23; color: aliceblue;" id="mascotaNombre" placeholder="Ingresa el nombre de la mascota" required>
+    </div>
+    <div class="mb-3">
+      <label for="mascotaPeso" class="form-label">Peso Kg</label>
+      <input type="number" min="0" step="0.1" class="form-control" style="background-color: #021F23; color: aliceblue;" id="mascotaPeso" placeholder="Ingresa el peso de la mascota" required>
+    </div>
+    <div class="row mb-3">
+      <div class="col-md-4 d-inline-block">
+        <label for="mascotaEdad" class="form-label">Edad</label>
+        <select class="form-select" style="background-color: #021F23; color: aliceblue;" id="mascotaEdad" required>
+          <option selected disabled value="">Choose...</option>
+          <option>1</option>
+          <option>2</option>
+          <option>3</option>
+        </select>
+      </div>
+      <div class="col-md-4 gap-3">
+        <label for="especie" class="form-label">Especie</label>
+        <select class="form-select" id="especie" onchange="cargarRazas()" required>
+          <option value="perro">Perro</option>
+          <option value="gato">Gato</option>
+        </select>
+      </div>
+      <div class="col-md-4 gap-3">
+        <label for="razaMascota" class="form-label">Raza</label>
+        <select class="form-select" id="razaMascota">
+          <option value="">Seleccionar raza</option>
+        </select>
+      </div>
+      <div class="col-md-4 gap-2 mt-3">
+        <p>Alergias</p>
+        <div class="form-check">
+          <input class="form-check-input" type="radio" name="alergias" id="alergiasSi" value="Si">
+          <label class="form-check-label" for="alergiasSi">Si</label>
+        </div>
+        <div class="form-check">
+          <input class="form-check-input" type="radio" name="alergias" id="alergiasNo" value="No" checked>
+          <label class="form-check-label" for="alergiasNo">No</label>
+        </div>
+      </div>
+    </div>
   </div>
-   </div>
-   </div>
-  </div>
-   <div class="col-md-12">
-    <p style="color: aqua; font-weight: bold; font-size: 20px;"class="mb-3">Datos de la cita</p>
-    <div class="col-md-4 gap-3">
-    <label for="validationDefaultServicio" class="form-label">Servivio</label>
-    <select class="form-select" style="background-color: #021F23; color: aliceblue;" id="validationDefault04" required>
-      <option selected disabled value="">Choose...</option>
-      <option>Consulta general</option>
-      <option>Vacunación</option>
-      <option>Baño</option>
-    </select>
-  </div>
-  <div class="col-md-5 d-inline-block">
-    <label for="validationDefaultMotivo" class="form-label">Motivo</label>
-    <input type="text" class="form-control" style="background-color: #021F23; color: aliceblue;" id="validationDefault01" value="Inresa el motivo" required>
-  </div>
-  <div class="col-md-3 d-inline-block">
-    <label for="validationDefaultFecha" class="form-label">Fecha</label>
-    <input type="date" class="form-control" style="background-color: #021F23; color: aliceblue;" id="validationDefault01" value="Ingresa el Consultorio"required>
-  </div>
-  <div class="col-md-3 gap-3 d-inline-block">
-    <label for="validationDefaultHora" class="form-label">Hora</label>
-    <select class="form-select" style="background-color: #021F23; color: aliceblue;" id="validationDefault04" required>
-      <option selected disabled value="">Choose...</option>
-      <option>09:00 AM</option>
-      <option>10:00 AM</option>
-      <option>11:00 AM</option>
-      <option>02:00 PM</option>
-      <option>03:00 PM</option>
-      <option>04:00 PM</option>
-    </select>
-  </div>
-  <div class="col-md-4 gap-3 d-inline-block">
-    <label for="validationDefaultConsultorio" class="form-label">Consultorio Asigando</label>
-    <input type="text" class="form-control" style="background-color: #021F23; color: aliceblue;" id="validationDefault01" value="Mark" required>
-  </div>
-   </div>
-   
+
   <div class="col-md-12">
-    <a href="agendar.html" type="button submit" class="btn  btn-lg bg-success pt-2 mb-2" style="color: aliceblue; font-weight: bold; border-radius: 20px;">Guardar</a>
-    <a href="agendar.html" type="button reset" class="btn  btn-lg bg-danger pt-2 mb-2" style="color: aliceblue;  font-weight: bold; border-radius: 20px;">Cancelar</a>
-    <button type="button submit" class="btn  btn-lg bg-primary pt-2 mb-2" style="color: aliceblue; font-weight: bold; border-radius: 20px;">Registrar mascota</button>
+    <p style="color: aqua; font-weight: bold; font-size: 20px;" class="mb-3">Datos de la cita</p>
+    <div class="col-md-4 gap-3">
+      <label for="citaServicio" class="form-label">Servicio</label>
+      <select class="form-select" style="background-color: #021F23; color: aliceblue;" id="citaServicio" required>
+        <option selected disabled value="">Choose...</option>
+        <option>Consulta general</option>
+        <option>Vacunación</option>
+        <option>Baño</option>
+      </select>
+    </div>
+    <div class="col-md-5 d-inline-block">
+      <label for="citaMotivo" class="form-label">Motivo</label>
+      <input type="text" class="form-control" style="background-color: #021F23; color: aliceblue;" id="citaMotivo" placeholder="Ingresa el motivo" required>
+    </div>
+    <div class="col-md-3 d-inline-block">
+      <label for="citaFecha" class="form-label">Fecha</label>
+      <input type="date" class="form-control" style="background-color: #021F23; color: aliceblue;" id="citaFecha" required>
+    </div>
+    <div class="col-md-3 gap-3 d-inline-block">
+      <label for="citaHora" class="form-label">Hora</label>
+      <select class="form-select" style="background-color: #021F23; color: aliceblue;" id="citaHora" required>
+        <option selected disabled value="">Choose...</option>
+        <option>09:00 AM</option>
+        <option>10:00 AM</option>
+        <option>11:00 AM</option>
+        <option>02:00 PM</option>
+        <option>03:00 PM</option>
+        <option>04:00 PM</option>
+      </select>
+    </div>
+    <div class="col-md-4 gap-3 d-inline-block">
+      <label for="citaVeterinario" class="form-label">Veterinario</label>
+      <select class="form-select" style="background-color: #021F23; color: aliceblue;" id="citaVeterinario" required>
+        <option selected disabled value="">Choose...</option>
+        <option>Lucia M.</option>
+        <option>Pablo H.</option>
+        <option>Grecia J.</option>
+        <option>Julian C.</option>
+      </select>
+    </div>
+    <div class="col-md-4 gap-3 d-inline-block">
+      <label for="citaConsultorio" class="form-label">Consultorio Asignado</label>
+      <input type="text" class="form-control" style="background-color: #021F23; color: aliceblue;" id="citaConsultorio" placeholder="Ingresa el consultorio" required>
+    </div>
   </div>
-</div>
+
+  <div class="col-md-12">
+    <div id="msgCita" class="alert alert-danger d-none" role="alert"></div>
+    <button type="button" onclick="guardarCita()" class="btn btn-lg bg-success pt-2 mb-2" style="color: aliceblue; font-weight: bold; border-radius: 20px;">Guardar</button>
+    <a href="agendar.html" class="btn btn-lg bg-danger pt-2 mb-2" style="color: aliceblue; font-weight: bold; border-radius: 20px;">Cancelar</a>
+    <button type="button" class="btn btn-lg bg-primary pt-2 mb-2" style="color: aliceblue; font-weight: bold; border-radius: 20px;">Registrar mascota</button>
+  </div>
+</form>
 </div>
  <script src="js/veterinaria.js"></script>
      <script>
