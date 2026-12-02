@@ -89,7 +89,9 @@ function iniciarSesion(e){
    // cargar datos de las API a mi web
 async function cargarRazas(){
 
-    const especie = document.getElementById('especie').value;
+       const selEspecie = document.getElementById('especie');
+    if(!selEspecie) return;
+    const especie = selEspecie.value;
 
     if(especie == "perro"){
 
